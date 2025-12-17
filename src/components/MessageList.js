@@ -6,12 +6,20 @@ const MessageList = ({ messages, user }) => {
       {messages?.map((msg, index) => (
         <div
           key={index}
-          className={`message ${
-            msg.sender === user.username ? "sent" : "received"
-          }`}
+          className={`message ${msg.sender === user.username ? "sent" : "received"}`}
         >
-          <strong>{msg.sender}: </strong>
-          {msg.message}
+          <div className="d-flex flex-column">
+            <strong>{msg.sender}: </strong>
+            <span>{msg.message}</span>
+            <span className="text-secondary">
+              {new Date(msg.createdAt).toLocaleTimeString()}
+              <span className="my-1">
+                {msg.sender === user.username ? (
+                  msg.read ? "✅" : "☑️"
+                ) : ""}
+              </span>
+            </span>
+          </div>
         </div>
       ))}
     </div>
